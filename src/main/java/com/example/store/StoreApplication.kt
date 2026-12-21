@@ -31,5 +31,5 @@ class SyncWorkerFactory @Inject constructor(
         appContext: Context,
         workerClassName: String,
         workerParameters: WorkerParameters
-    ): ListenableWorker? = SyncWorker(appContext, workerParameters, syncRepository)
+    ): ListenableWorker = SyncWorker(appContext, workerParameters, syncRepository)
 }

@@ -11,7 +11,6 @@ import kotlinx.serialization.Serializable
 data object LoginRoute
 
 fun NavGraphBuilder.loginScreen(
-    onLogin: () -> Unit,
     onSignUp: () -> Unit,
     onForgotPassword: () -> Unit,
     onNavigateUp: () -> Unit,
@@ -20,8 +19,6 @@ fun NavGraphBuilder.loginScreen(
         LoginScreen(
             onSignUp = onSignUp,
             onForgotPassword = onForgotPassword,
-            onNavigateUp = onNavigateUp,
-            onLogin = onLogin
         )
     }
 }

@@ -45,21 +45,13 @@ import com.example.store.features.authentication.component.CustomClickableText
 fun LoginScreen(
     modifier: Modifier = Modifier,
     viewModel: LoginViewModel = hiltViewModel(),
-    onLogin: () -> Unit,
     onSignUp: () -> Unit,
     onForgotPassword: () -> Unit,
-    onNavigateUp: () -> Unit,
 ) {
     val focusManager = LocalFocusManager.current
 
     var identifier by remember { mutableStateOf("customer@gmail.com") }
     var password by remember { mutableStateOf("abc123") }
-
-    LaunchedEffect(viewModel.isLoggedIn) {
-        if (viewModel.isLoggedIn) {
-            onLogin()
-        }
-    }
 
 
     Scaffold(
@@ -165,8 +157,6 @@ private fun Preview() {
         LoginScreen(
             onSignUp = {},
             onForgotPassword = {},
-            onNavigateUp = {},
-            onLogin = {}
         )
     }
 }

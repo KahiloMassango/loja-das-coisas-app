@@ -26,22 +26,9 @@ class AccountRepositoryImpl(
     override suspend fun login(email: String, password: String): Result<Unit> {
         val deviceToken = FirebaseMessaging.getInstance().token.await()
 
-        return userNetworkDatasource.login(
-            LoginDtoReq(
-                identifier = email,
-                password = password,
-                deviceToken = deviceToken,
-                deviceType = "ANDROID"
-            )
-        ).mapCatching {
-            tokenLocalDataSource.saveAccessToken(it.accessToken)
-            tokenLocalDataSource.saveRefreshToken(it.refreshToken)
-            val userResult = userNetworkDatasource.getAccountDetails()
-            if (userResult.isSuccess) {
-                val user = userResult.getOrThrow().asExternalModel()
-                userLocalDataSource.saveUserDetails(user.username, user.email, user.phoneNumber)
-            }
-        }
+        tokenLocalDataSource.saveAccessToken("TOKEN")
+
+        return Result.success(Unit)
     }
 
     override suspend fun logout(): Result<Unit> {
